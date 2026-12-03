@@ -14,18 +14,12 @@ pub fn part1(input: &Input) -> usize {
             }
 
             let mut i = 1;
-            while col + i < line.len() {
-                if line[col + i] == '#' {
-                    if row + i >= input.len() {
-                        break;
-                    }
-                    if col + i >= line.len() {
-                        break;
-                    }
-
-                    if input[row + i][col] == '#' && input[row + i][col + i] == '#' {
-                        count += 1;
-                    }
+            while col + i < line.len() && row + i < input.len() {
+                if line[col + i] == '#'
+                    && input[row + i][col] == '#'
+                    && input[row + i][col + i] == '#'
+                {
+                    count += 1;
                 }
 
                 i += 1;
