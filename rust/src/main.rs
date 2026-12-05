@@ -1,8 +1,8 @@
-use aoc::year2026::day03::{parse, part1, part2};
+use aoc::year2026::day04::{parse, part1, part2};
 use std::{fs::read_to_string, time::Instant};
 
 fn main() {
-    let path = format!("../input/year2026/day03.txt");
+    let path = format!("../input/year2026/day04.txt");
 
     if let Ok(data) = read_to_string(&path) {
         let input = parse(&data);
