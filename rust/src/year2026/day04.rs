@@ -1,11 +1,8 @@
-type Input = Vec<Vec<char>>;
-type Instruction = Vec<char>;
-
-pub fn parse(input: &str) -> Input {
-    input.lines().map(|l| l.trim().chars().collect()).collect()
+pub fn parse(input: &str) -> &str {
+    input
 }
 
-fn shortest_sequence(input: Instruction) -> usize {
+fn shortest_sequence(input: Vec<char>) -> usize {
     let mut window_size = 0;
     let l = input.len();
 
@@ -46,8 +43,10 @@ fn shortest_sequence(input: Instruction) -> usize {
     }
 }
 
-pub fn part1(input: &Input) -> usize {
+pub fn part1(raw: &str) -> usize {
     let mut sum = 0;
+
+    let input: Vec<Vec<char>> = raw.lines().map(|l| l.trim().chars().collect()).collect();
 
     for x in input.iter() {
         sum += shortest_sequence(x.clone());
@@ -56,8 +55,10 @@ pub fn part1(input: &Input) -> usize {
     sum
 }
 
-pub fn part2(_: &Input) -> usize {
-    0
+pub fn part2(input: &str) -> usize {
+    let input: Vec<char> = input.replace('\n', "").trim().chars().collect();
+
+    shortest_sequence(input)
 }
 
 #[cfg(test)]
